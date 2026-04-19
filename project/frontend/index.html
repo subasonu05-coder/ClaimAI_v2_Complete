@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ClaimAI — AI Prior Authorization Platform</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LANDING PAGE
+═══════════════════════════════════════════════════════════════ -->
+<div id="screenLanding" class="screen active">
+
+  <!-- Hero -->
+  <div class="lp">
+    <nav class="lp-nav">
+      <div class="lp-brand"><div class="ic">⚕</div> ClaimAI</div>
+      <div class="lp-links">
+        <a href="#about-sec">About</a>
+        <a href="#features-sec">Features</a>
+        <a href="#hipaa-sec">HIPAA</a>
+      </div>
+    </nav>
+    <div class="lp-main">
+      <div class="lp-inner">
+        <div class="lp-badge">🤖 OCR · NLP · RAG · XAI Powered</div>
+        <h1>AI Prior Authorization<br><span>&amp; Claims Automation</span></h1>
+        <p>Upload medical documents, verify against EHR records, and get instant AI-driven APPROVED / REJECTED / REVIEW decisions — with full explainability.</p>
+        <div class="lp-btns">
+          <button class="lp-btn-w" onclick="openLogin()">🔐 Login to Portal</button>
+          <a href="#about-sec" class="lp-btn-o">Learn More ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About + Features + HIPAA -->
+  <div class="lp-sections">
+
+    <!-- About -->
+    <div class="lp-sec" id="about-sec">
+      <div class="lp-sec-hd">
+        <h2>About ClaimAI</h2>
+        <p>A college-level final year project demonstrating AI-powered healthcare insurance automation.</p>
+      </div>
+      <div class="g3">
+        <div class="card" style="text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🏥</div>
+          <h3 style="font-weight:700;margin-bottom:.5rem">Hospital Admins</h3>
+          <p class="text-muted text-sm">Submit claims with or without EHR IDs. Upload prescriptions, lab reports, discharge summaries — AI processes everything automatically.</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🛡️</div>
+          <h3 style="font-weight:700;margin-bottom:.5rem">Insurance Reviewers</h3>
+          <p class="text-muted text-sm">Review AI-processed claims on a unified dashboard. Add policies, define coverage rules, and manually override decisions.</p>
+        </div>
+        <div class="card" style="text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">👤</div>
+          <h3 style="font-weight:700;margin-bottom:.5rem">Patients</h3>
+          <p class="text-muted text-sm">Check claim status instantly. View AI explanations in plain language. Track your claim from submission to final decision.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="lp-sec" id="features-sec" style="background:var(--gray-50);max-width:100%;padding:4.5rem 0">
+      <div style="max-width:1100px;margin:0 auto;padding:0 3rem">
+        <div class="lp-sec-hd">
+          <h2>Platform Features</h2>
+          <p>End-to-end AI pipeline for healthcare prior authorization.</p>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card">
+            <div class="feat-ic" style="background:#dbeafe;color:#1d4ed8">📄</div>
+            <h3>OCR Document Extraction</h3>
+            <p>Extracts text from PDFs and images using doctr + pytesseract fallback.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ic" style="background:#d1fae5;color:#065f46">🧠</div>
+            <h3>NLP Entity Recognition</h3>
+            <p>Identifies diagnosis, procedure, patient name, amount using spaCy.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ic" style="background:#fef3c7;color:#92400e">🔍</div>
+            <h3>RAG Policy Retrieval</h3>
+            <p>Semantic search over insurance policies using FAISS + sentence-transformers.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ic" style="background:#ede9fe;color:#5b21b6">⚖️</div>
+            <h3>Rule-Based Decision Engine</h3>
+            <p>Cross-validates documents, EHR data, and policy rules to produce APPROVED / REJECTED / REVIEW.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ic" style="background:#fee2e2;color:#991b1b">💡</div>
+            <h3>XAI Explanations</h3>
+            <p>Every decision comes with a structured human-readable explanation of why it was made.</p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-ic" style="background:#e0f2fe;color:#0369a1">💬</div>
+            <h3>Context-Aware Chatbot</h3>
+            <p>Answers claim status queries, explains policies, and guides document uploads in real-time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HIPAA -->
+    <div class="lp-sec" id="hipaa-sec">
+      <div class="hipaa-sec">
+        <h2 style="font-size:1.75rem;font-weight:800;margin-bottom:.5rem">🔒 HIPAA Compliance</h2>
+        <p style="color:var(--gray-600);font-size:.9rem">This platform is designed following HIPAA security and privacy guidelines.</p>
+        <div class="hipaa-grid">
+          <div class="hipaa-item"><div class="hi">🔐</div><h4>End-to-End Encryption</h4><p>All PHI data encrypted at rest and in transit</p></div>
+          <div class="hipaa-item"><div class="hi">👥</div><h4>Role-Based Access</h4><p>Strict RBAC ensures only authorized roles see data</p></div>
+          <div class="hipaa-item"><div class="hi">📋</div><h4>Audit Logs</h4><p>Every data access and decision is logged and traceable</p></div>
+          <div class="hipaa-item"><div class="hi">🛡️</div><h4>Minimal Disclosure</h4><p>Only necessary patient data is exposed per request</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="text-align:center;padding:2rem 3rem;border-top:1px solid var(--gray-200);color:var(--gray-400);font-size:.8rem">
+      © 2025 ClaimAI Platform · AI Prior Authorization System · Final Year Project
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LOGIN OVERLAY (shared)
+═══════════════════════════════════════════════════════════════ -->
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-box">
+    <button class="modal-close" style="position:absolute;top:1.2rem;right:1.5rem" onclick="closeLogin()">×</button>
+    <h2>🔐 Login</h2>
+    <p class="sub">Access your role-based portal</p>
+
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="setLoginRole('patient',this)">👤 Patient</button>
+      <button class="role-tab" onclick="setLoginRole('hospital',this)">🏥 Hospital</button>
+      <button class="role-tab" onclick="setLoginRole('insurer',this)">🛡️ Insurer</button>
+    </div>
+
+    <div class="cred-hint" id="credHint">
+      <strong>Sample Credentials</strong>
+      Patient ID: <b>P1001</b> · Password: <b>1234</b><br>
+      Or Claim ID: <b>C2001</b> · Password: <b>1234</b>
+    </div>
+
+    <div class="fg">
+      <label id="idLabel">Patient ID / Claim ID</label>
+      <input type="text" id="loginId" class="fc" placeholder="e.g. P1001"/>
+    </div>
+    <div class="fg">
+      <label>Password</label>
+      <input type="password" id="loginPwd" class="fc" placeholder="Enter password"/>
+    </div>
+    <div id="loginErr" class="hidden" style="background:var(--red-100);color:var(--red-700);padding:.6rem .9rem;border-radius:var(--r-sm);font-size:.8rem;font-weight:600;margin-bottom:.9rem"></div>
+    <button class="btn btn-primary btn-block btn-lg" id="btnLogin" onclick="doLogin()">Login →</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     APP SHELL (post-login)
+═══════════════════════════════════════════════════════════════ -->
+<div id="appShell" class="hidden">
+  <nav class="navbar">
+    <a class="navbar-brand" href="#" onclick="goHome()"><div class="brand-ic">⚕</div> ClaimAI</a>
+    <div class="nav-r">
+      <div id="navUser">
+        <span id="navName"></span>
+        <span class="ubadge" id="navRole"></span>
+        <button id="btnLogout" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ── PATIENT SCREEN ────────────────────────────────────── -->
+  <div id="screenPatient" class="screen">
+    <div class="page-sm">
+      <div class="hero-banner">
+        <h1>👤 Patient Portal</h1>
+        <p>View your claim status, AI decision, and full XAI explanation.</p>
+      </div>
+
+      <!-- Search -->
+      <div class="card mb2">
+        <div class="card-title"><span class="ic">🔎</span> Find Your Claim</div>
+        <div class="fg">
+          <label>Patient ID or Claim ID</label>
+          <div style="display:flex;gap:.6rem">
+            <input type="text" id="ptSearchId" class="fc" placeholder="e.g. P1001 or C2001"/>
+            <button class="btn btn-primary" onclick="patientSearch()">Search</button>
+          </div>
+        </div>
+        <div id="ptErr" class="hidden" style="color:var(--red-700);font-size:.82rem;font-weight:600;padding:.5rem .75rem;background:var(--red-100);border-radius:var(--r-sm)"></div>
+      </div>
+
+      <!-- Upload docs (no EHR required) -->
+      <div class="card mb2">
+        <div class="card-title"><span class="ic">📂</span> Upload Supporting Documents</div>
+        <p class="text-muted text-sm mb2">You can upload documents directly without needing an EHR ID.</p>
+        <div class="fg"><label>Your Patient ID</label><input type="text" id="ptUploadId" class="fc" placeholder="e.g. P1001"/></div>
+        <div class="doc-slots" id="ptDocSlots">
+          <div class="doc-slot" id="ptslot-prescription">
+            <div><div class="dl">💊 Prescription</div><div class="ds" id="ptds-prescription">Not uploaded</div></div>
+            <label><input type="file" id="ptfile-prescription" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="ptHandleDoc('prescription',this)"/><span class="doc-btn">+ Upload</span></label>
+          </div>
+          <div class="doc-slot" id="ptslot-bill">
+            <div><div class="dl">🧾 Bill</div><div class="ds" id="ptds-bill">Not uploaded</div></div>
+            <label><input type="file" id="ptfile-bill" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="ptHandleDoc('bill',this)"/><span class="doc-btn">+ Upload</span></label>
+          </div>
+          <div class="doc-slot" id="ptslot-lab_report">
+            <div><div class="dl">🧪 Lab Report</div><div class="ds" id="ptds-lab_report">Not uploaded</div></div>
+            <label><input type="file" id="ptfile-lab_report" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="ptHandleDoc('lab_report',this)"/><span class="doc-btn">+ Upload</span></label>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-block mt2" onclick="ptSubmitDocs()">Submit Documents</button>
+      </div>
+
+      <div id="ptClaimsContainer"></div>
+    </div>
+  </div>
+
+  <!-- ── HOSPITAL SCREEN ───────────────────────────────────── -->
+  <div id="screenHospital" class="screen">
+    <div class="page">
+      <div class="hero-banner">
+        <h1>🏥 Hospital Admin Portal</h1>
+        <p>Submit claims with or without EHR ID. Upload documents and trigger AI processing.</p>
+      </div>
+
+      <div class="g2" style="align-items:start">
+        <!-- Left: Patient details -->
+        <div style="display:flex;flex-direction:column;gap:1.4rem">
+
+          <!-- EHR lookup toggle -->
+          <div class="card">
+            <div class="card-title"><span class="ic">👤</span> Patient Details</div>
+            <div style="display:flex;gap:.5rem;margin-bottom:1rem">
+              <button class="btn btn-sm btn-outline btn-active" id="ehrToggleYes" onclick="toggleEHR(true)">With EHR ID</button>
+              <button class="btn btn-sm btn-outline" id="ehrToggleNo"  onclick="toggleEHR(false)">Without EHR ID</button>
+            </div>
+
+            <!-- WITH EHR -->
+            <div id="ehrSection">
+              <div class="fg">
+                <label>EHR Patient Unit Stay ID</label>
+                <div style="display:flex;gap:.6rem">
+                  <input type="text" id="ehrIdInput" class="fc" placeholder="e.g. 210014 or P1001"/>
+                  <button class="btn btn-outline" onclick="lookupEHR()">Look Up</button>
+                </div>
+                <span class="text-muted text-sm">Try: 210014, 200026, 221131, P1001</span>
+              </div>
+              <div id="ehrResultPanel" class="hidden"></div>
+            </div>
+
+            <!-- WITHOUT EHR -->
+            <div id="manualSection" class="hidden">
+              <div class="g2">
+                <div class="fg"><label>Patient ID *</label><input type="text" id="manPatId" class="fc" placeholder="e.g. P1001"/></div>
+                <div class="fg"><label>Full Name</label><input type="text" id="manPatName" class="fc" placeholder="Patient name"/></div>
+                <div class="fg"><label>Age</label><input type="text" id="manPatAge" class="fc" placeholder="e.g. 42"/></div>
+                <div class="fg"><label>Gender</label>
+                  <select id="manPatGender" class="fc"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Claim details -->
+          <div class="card">
+            <div class="card-title"><span class="ic">📝</span> Claim Details</div>
+            <div class="fg"><label>Diagnosis (optional — extracted from docs)</label><input type="text" id="hospDiagnosis" class="fc" placeholder="e.g. Hypertension, Myocardial Infarction"/></div>
+            <div class="fg"><label>Procedure (optional — extracted from docs)</label><input type="text" id="hospProcedure" class="fc" placeholder="e.g. MRI, Stent Placement"/></div>
+            <div class="fg"><label>Claim Amount (₹/$)</label><input type="number" id="hospAmount" class="fc" placeholder="0" min="0"/></div>
+          </div>
+        </div>
+
+        <!-- Right: Documents -->
+        <div class="card">
+          <div class="card-title"><span class="ic">📂</span> Upload Documents</div>
+          <p class="text-muted text-sm mb2">Upload any combination — more docs = higher confidence.</p>
+          <div class="doc-slots">
+            <div class="doc-slot" id="hslot-prescription">
+              <div><div class="dl">💊 Prescription</div><div class="ds" id="hds-prescription">Not uploaded</div></div>
+              <label><input type="file" id="hfile-prescription" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="hospHandleDoc('prescription',this)"/><span class="doc-btn">+ Upload</span></label>
+            </div>
+            <div class="doc-slot" id="hslot-bill">
+              <div><div class="dl">🧾 Bill / Invoice</div><div class="ds" id="hds-bill">Not uploaded</div></div>
+              <label><input type="file" id="hfile-bill" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="hospHandleDoc('bill',this)"/><span class="doc-btn">+ Upload</span></label>
+            </div>
+            <div class="doc-slot" id="hslot-lab_report">
+              <div><div class="dl">🧪 Lab Report</div><div class="ds" id="hds-lab_report">Not uploaded</div></div>
+              <label><input type="file" id="hfile-lab_report" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="hospHandleDoc('lab_report',this)"/><span class="doc-btn">+ Upload</span></label>
+            </div>
+            <div class="doc-slot" id="hslot-scan_report">
+              <div><div class="dl">🔬 Scan Report</div><div class="ds" id="hds-scan_report">Not uploaded</div></div>
+              <label><input type="file" id="hfile-scan_report" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="hospHandleDoc('scan_report',this)"/><span class="doc-btn">+ Upload</span></label>
+            </div>
+            <div class="doc-slot" id="hslot-discharge">
+              <div><div class="dl">📋 Discharge Summary</div><div class="ds" id="hds-discharge">Not uploaded</div></div>
+              <label><input type="file" id="hfile-discharge" accept=".pdf,.jpg,.jpeg,.png,.txt" onchange="hospHandleDoc('discharge',this)"/><span class="doc-btn">+ Upload</span></label>
+            </div>
+          </div>
+
+          <hr class="divider"/>
+          <div class="flex-between mb1">
+            <span class="text-muted text-sm">Uploaded: <strong id="hospDocCount">0 / 5</strong></span>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" id="hospSubmitBtn" onclick="hospSubmit()">
+            🚀 Submit Claim for AI Review
+          </button>
+          <div id="hospResult"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── INSURER SCREEN ────────────────────────────────────── -->
+  <div id="screenInsurer" class="screen">
+    <div class="page">
+      <div class="hero-banner">
+        <h1>🛡️ Insurance Reviewer Dashboard</h1>
+        <p>Review AI-processed claims, manage policies, and make final decisions.</p>
+      </div>
+
+      <!-- Tabs -->
+      <div style="display:flex;gap:.4rem;margin-bottom:1.5rem;border-bottom:1px solid var(--gray-200);padding-bottom:.75rem">
+        <button class="btn btn-sm btn-outline btn-active" id="insTab1" onclick="insTab('claims')">📋 Claims</button>
+        <button class="btn btn-sm btn-outline" id="insTab2" onclick="insTab('policies')">📜 Policies</button>
+      </div>
+
+      <!-- Claims tab -->
+      <div id="insClaimsTab">
+        <div class="g4 mb3" id="insStatsRow">
+          <div class="stat"><div class="lbl">Total</div><div class="val" id="iTotal">—</div></div>
+          <div class="stat g"><div class="lbl">Approved</div><div class="val" id="iApproved">—</div></div>
+          <div class="stat r"><div class="lbl">Rejected</div><div class="val" id="iRejected">—</div></div>
+          <div class="stat a"><div class="lbl">Review</div><div class="val" id="iReview">—</div></div>
+        </div>
+
+        <div class="card">
+          <div class="flex-between mb2">
+            <div class="card-title" style="margin-bottom:0"><span class="ic">📋</span> All Claims</div>
+            <div style="display:flex;gap:.5rem;align-items:center">
+              <select id="insFilter" class="fc" style="width:auto;font-size:.78rem;padding:.36rem .7rem" onchange="insFilterClaims()">
+                <option value="">All</option><option>APPROVED</option><option>REJECTED</option><option>REVIEW</option><option>PENDING</option>
+              </select>
+              <button class="btn btn-outline btn-sm" onclick="insLoadClaims()">↻ Refresh</button>
+            </div>
+          </div>
+          <div id="insLoading" style="text-align:center;padding:2rem;color:var(--gray-500)"><span class="spin spin-b"></span> Loading…</div>
+          <div class="tbl-wrap hidden" id="insTblWrap">
+            <table><thead><tr>
+              <th>#</th><th>Patient ID</th><th>Patient</th><th>Diagnosis</th><th>Procedure</th>
+              <th>AI Decision</th><th>Confidence</th><th>Date</th><th>Actions</th>
+            </tr></thead><tbody id="insTbody"></tbody></table>
+          </div>
+          <div id="insEmpty" class="hidden" style="text-align:center;padding:3rem;color:var(--gray-400)">
+            <div style="font-size:2.5rem;margin-bottom:.65rem">📭</div>
+            <div style="font-weight:600">No claims yet</div>
+            <div class="text-muted text-sm mt1">Submit a claim from the Hospital portal first.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Policies tab -->
+      <div id="insPoliciesTab" class="hidden">
+        <div class="g2" style="align-items:start">
+          <!-- Create policy form -->
+          <div class="card">
+            <div class="card-title"><span class="ic">➕</span> Add New Policy</div>
+            <div class="fg"><label>Policy Name *</label><input type="text" id="polName" class="fc" placeholder="e.g. Standard Care Plan"/></div>
+            <div class="fg"><label>Insurance ID *</label><input type="text" id="polInsId" class="fc" placeholder="e.g. INS3001"/></div>
+            <div class="fg">
+              <label>Covered Procedures (comma-separated) *</label>
+              <input type="text" id="polCovered" class="fc" placeholder="mri, ct scan, surgery, ablation"/>
+            </div>
+            <div class="fg">
+              <label>Excluded Procedures (comma-separated)</label>
+              <input type="text" id="polExcluded" class="fc" placeholder="cosmetic, liposuction, botox"/>
+            </div>
+            <div class="fg">
+              <label>Required Documents (comma-separated) *</label>
+              <input type="text" id="polDocs" class="fc" placeholder="prescription, lab_report, bill"/>
+            </div>
+            <div class="fg"><label>Max Claim Amount (₹/$)</label><input type="number" id="polAmount" class="fc" placeholder="100000" min="0"/></div>
+            <button class="btn btn-primary btn-block" onclick="createPolicy()">Create Policy</button>
+          </div>
+
+          <!-- Policy list -->
+          <div class="card">
+            <div class="flex-between mb2">
+              <div class="card-title" style="margin-bottom:0"><span class="ic">📜</span> Active Policies</div>
+              <button class="btn btn-outline btn-sm" onclick="insLoadPolicies()">↻</button>
+            </div>
+            <div id="polList"><div class="text-muted text-sm anim-pulse">Loading policies…</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /appShell -->
+
+<!-- ── Claim Detail Modal ───────────────────────────────────── -->
+<div class="modal-overlay" id="claimModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Claim Details</h3>
+      <button class="modal-close" onclick="closeModal('claimModal')">×</button>
+    </div>
+    <div id="claimModalContent"></div>
+  </div>
+</div>
+
+<!-- ── Chatbot ──────────────────────────────────────────────── -->
+<div id="chatWidget">
+  <div id="chatBox">
+    <div class="chat-head">
+      <div><div class="ch-title">💬 ClaimAI Assistant</div><div class="ch-status">Online</div></div>
+      <button class="chat-close" onclick="toggleChat()">×</button>
+    </div>
+    <div id="chatMsgs">
+      <div class="msg bot">Hi! 👋 I'm your ClaimAI assistant. Ask me about claim status, policy coverage, or how to upload documents!</div>
+    </div>
+    <div class="chat-foot">
+      <input type="text" id="chatInput" class="fc" placeholder="Ask something…" onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button class="btn btn-primary btn-sm" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+  <button id="chatToggle" onclick="toggleChat()">💬</button>
+</div>
+
+<div id="toasts"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     JAVASCRIPT
+═══════════════════════════════════════════════════════════════ -->
+<script>
+const API = 'http://localhost:8000';
+let session = null; // { token, role, user_id, name }
+
+// ── Screen management ─────────────────────────────────────────
+function show(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(screenId);
+  if (el) el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── Landing ───────────────────────────────────────────────────
+function openLogin() {
+  document.getElementById('loginOverlay').classList.add('open');
+}
+function closeLogin() {
+  document.getElementById('loginOverlay').classList.remove('open');
+  document.getElementById('loginErr').classList.add('hidden');
+}
+function setLoginRole(role, btn) {
+  document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const hint = document.getElementById('credHint');
+  const lbl  = document.getElementById('idLabel');
+  const inp  = document.getElementById('loginId');
+  if (role === 'patient') {
+    hint.innerHTML = '<strong>Sample Credentials</strong>Patient ID: <b>P1001</b> · Password: <b>1234</b><br>Or Claim ID: <b>C2001</b> · Password: <b>1234</b>';
+    lbl.textContent = 'Patient ID / Claim ID'; inp.placeholder = 'e.g. P1001';
+  } else if (role === 'hospital') {
+    hint.innerHTML = '<strong>Sample Credentials</strong>Hospital ID: <b>H4001</b> · Password: <b>admin</b>';
+    lbl.textContent = 'Hospital ID'; inp.placeholder = 'e.g. H4001';
+  } else {
+    hint.innerHTML = '<strong>Sample Credentials</strong>Insurance ID: <b>INS3001</b> · Password: <b>admin</b>';
+    lbl.textContent = 'Insurance ID'; inp.placeholder = 'e.g. INS3001';
+  }
+}
+
+async function doLogin() {
+  const uid = document.getElementById('loginId').value.trim();
+  const pwd = document.getElementById('loginPwd').value.trim();
+  if (!uid || !pwd) { showLoginErr('Enter ID and password'); return; }
+  const btn = document.getElementById('btnLogin');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Logging in…';
+  try {
+    const res  = await fetch(`${API}/auth/login`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({user_id: uid, password: pwd})
+    });
+    const data = await res.json();
+    if (data.success) {
+      session = data;
+      closeLogin();
+      launchDashboard();
+    } else {
+      showLoginErr(data.detail || 'Login failed');
+    }
+  } catch(e) {
+    showLoginErr('Backend not reachable. Start uvicorn first.');
+  }
+  btn.disabled = false; btn.innerHTML = 'Login →';
+}
+function showLoginErr(msg) {
+  const el = document.getElementById('loginErr');
+  el.textContent = '⚠️ ' + msg;
+  el.classList.remove('hidden');
+}
+document.getElementById('loginPwd').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+function launchDashboard() {
+  document.getElementById('screenLanding').classList.remove('active');
+  document.getElementById('appShell').classList.remove('hidden');
+  document.getElementById('navUser').style.display = 'flex';
+  document.getElementById('navName').textContent = session.name;
+  document.getElementById('navRole').textContent = session.role;
+  if (session.role === 'patient') {
+    show('screenPatient');
+    document.getElementById('ptSearchId').value = session.user_id;
+    patientSearch();
+  } else if (session.role === 'hospital') {
+    show('screenHospital');
+    document.getElementById('hospSubmitBtn').disabled = false;
+  } else if (session.role === 'insurer') {
+    show('screenInsurer');
+    insLoadClaims();
+    insLoadPolicies();
+  }
+}
+
+function doLogout() {
+  session = null;
+  document.getElementById('appShell').classList.add('hidden');
+  document.getElementById('navUser').style.display = 'none';
+  show('screenLanding');
+  document.getElementById('screenLanding').classList.add('active');
+  toast('Logged out successfully', 'ok');
+}
+function goHome() {
+  if (!session) { show('screenLanding'); return; }
+  launchDashboard();
+}
+
+// ── Patient ───────────────────────────────────────────────────
+const ptFiles = {};
+function ptHandleDoc(type, input) {
+  if (!input.files.length) return;
+  ptFiles[type] = input.files[0];
+  document.getElementById(`ptslot-${type}`).classList.add('uploaded');
+  document.getElementById(`ptds-${type}`).textContent = '✓ ' + input.files[0].name;
+}
+async function ptSubmitDocs() {
+  const pid = document.getElementById('ptUploadId').value.trim();
+  if (!pid) { toast('Enter your Patient ID first', 'err'); return; }
+  if (!Object.keys(ptFiles).length) { toast('Upload at least one document', 'err'); return; }
+  const fd = new FormData();
+  fd.append('patient_id', pid);
+  fd.append('doc_types', Object.keys(ptFiles).join(','));
+  fd.append('use_ehr', 'false');
+  for (const [t, f] of Object.entries(ptFiles)) fd.append('files', f, f.name);
+  try {
+    const res  = await fetch(`${API}/hospital/submit-claim`, {method:'POST', body:fd});
+    const data = await res.json();
+    if (data.success) { toast('Documents submitted! Claim #' + data.claim_id, 'ok'); }
+    else { toast('Submission failed', 'err'); }
+  } catch(e) { toast('Backend unreachable', 'err'); }
+}
+
+async function patientSearch() {
+  const pid = document.getElementById('ptSearchId').value.trim();
+  if (!pid) return;
+  const errEl = document.getElementById('ptErr');
+  errEl.classList.add('hidden');
+  try {
+    const res  = await fetch(`${API}/patient/claims/${pid}`);
+    const data = await res.json();
+    if (data.success) {
+      renderPatientClaims(data.claims);
+    } else {
+      errEl.textContent = '⚠️ ' + (data.detail || 'No claims found');
+      errEl.classList.remove('hidden');
+      document.getElementById('ptClaimsContainer').innerHTML = '';
+    }
+  } catch(e) {
+    errEl.textContent = '⚠️ Backend not reachable';
+    errEl.classList.remove('hidden');
+  }
+}
+
+function renderPatientClaims(claims) {
+  const STAGES = ['Submitted','AI Review','Approved','Rejected','Payment'];
+  document.getElementById('ptClaimsContainer').innerHTML = claims.map(c => {
+    const dec = (c.decision||'PENDING').toUpperCase();
+    const si  = c.stage_index || 0;
+    const stgs= c.stages || STAGES;
+    const pbar = stgs.map((s,i) => {
+      const cls = i < si ? 'done' : (i===si ? 'active' : '');
+      return `<div class="step ${cls}">
+        <div class="step-dot">${i<si?'✓':(i+1)}</div>
+        <div class="step-lbl">${s}</div>
+      </div>`;
+    }).join('');
+    const conf = parseInt(c.confidence)||0;
+    // XAI
+    let xaiHtml = '';
+    if (c.xai && Object.keys(c.xai).length) {
+      xaiHtml = `<div class="xai-panel mt2">
+        <h4>🧠 XAI — Why this decision?</h4>
+        ${Object.entries(c.xai).map(([k,v]) => `
+          <div class="xai-row">
+            <span class="xk">${k.replace(/_/g,' ')}</span>
+            <span class="xv ${v===true||v==='PASS'?'pass':v===false||v==='FAIL'?'fail':'warn'}">${v===true?'✓ Pass':v===false?'✗ Fail':v}</span>
+          </div>`).join('')}
+      </div>`;
+    }
+    return `
+      <div class="card mb2">
+        <div class="flex-between mb2">
+          <div>
+            <div class="text-muted text-sm">Claim #${c.id}</div>
+            <div style="font-size:1rem;font-weight:800">${c.procedure||c.diagnosis||'Medical Claim'}</div>
+            <div class="text-muted text-sm">${c.diagnosis ? 'Dx: '+c.diagnosis+' · ':''} ${formatDate(c.created_at)}</div>
+          </div>
+          <span class="badge b-${dec.toLowerCase()}">${decIcon(dec)} ${dec}</span>
+        </div>
+        <div style="background:var(--gray-50);border-radius:var(--r-md);padding:.85rem 1.2rem;margin-bottom:1rem">
+          <div class="track">${pbar}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem">
+          <div style="flex:1">
+            <div class="flex-between" style="margin-bottom:.3rem"><span class="text-muted text-sm">AI Confidence</span><span style="font-weight:700;font-size:.82rem">${c.confidence}</span></div>
+            <div class="cbar-bg"><div class="cbar" style="width:${conf}%"></div></div>
+          </div>
+        </div>
+        <div style="background:var(--gray-50);border-left:3px solid var(--blue-400);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:.8rem 1rem;font-size:.84rem;line-height:1.7;color:var(--gray-700)">
+          ${c.reason||'Decision pending.'}
+        </div>
+        ${xaiHtml}
+      </div>`;
+  }).join('');
+}
+
+// ── Hospital ──────────────────────────────────────────────────
+let useEHR = true;
+const hospFiles = {};
+
+function toggleEHR(val) {
+  useEHR = val;
+  document.getElementById('ehrSection').classList.toggle('hidden', !val);
+  document.getElementById('manualSection').classList.toggle('hidden', val);
+  document.getElementById('ehrToggleYes').classList.toggle('btn-active', val);
+  document.getElementById('ehrToggleNo').classList.toggle('btn-active', !val);
+}
+
+async function lookupEHR() {
+  const id = document.getElementById('ehrIdInput').value.trim();
+  if (!id) { toast('Enter a patient ID', 'err'); return; }
+  try {
+    const res  = await fetch(`${API}/hospital/patient/${id}`);
+    const data = await res.json();
+    if (data.success) {
+      const p = data.patient;
+      document.getElementById('ehrResultPanel').innerHTML = `
+        <div class="ehr-panel">
+          <div class="ehr-t">📋 EHR Record Found (${data.source})</div>
+          <div class="ehr-grid">
+            ${[['ID',p.patient_id],['Name',p.name||p.patient_name||'—'],['Age',p.age||'—'],['Gender',p.gender||'—'],
+               ['Diagnosis',(p.diagnosis||p.admission_dx||'—').slice(0,40)],['Status',p.discharge_status||'—'],
+            ].map(([k,v])=>`<div><div class="ehr-k">${k}</div><div class="ehr-v">${v}</div></div>`).join('')}
+          </div>
+        </div>`;
+      document.getElementById('ehrResultPanel').classList.remove('hidden');
+      if (p.diagnosis||p.admission_dx) {
+        const d = document.getElementById('hospDiagnosis');
+        if (!d.value) d.value = (p.diagnosis||p.admission_dx||'').split(',')[0].trim();
+      }
+      toast('Patient found ✓', 'ok');
+    } else {
+      toast('Patient not found in EHR', 'err');
+    }
+  } catch(e) { toast('Backend unreachable', 'err'); }
+}
+
+function hospHandleDoc(type, input) {
+  if (!input.files.length) return;
+  hospFiles[type] = input.files[0];
+  document.getElementById(`hslot-${type}`).classList.add('uploaded');
+  document.getElementById(`hds-${type}`).textContent = '✓ ' + input.files[0].name;
+  document.getElementById('hospDocCount').textContent = Object.keys(hospFiles).length + ' / 5';
+}
+
+async function hospSubmit() {
+  const patId = useEHR
+    ? document.getElementById('ehrIdInput').value.trim()
+    : document.getElementById('manPatId').value.trim();
+  if (!patId) { toast('Enter a Patient ID first', 'err'); return; }
+
+  const btn = document.getElementById('hospSubmitBtn');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Processing…';
+
+  const fd = new FormData();
+  fd.append('patient_id',    patId);
+  fd.append('patient_name',  useEHR ? '' : document.getElementById('manPatName').value);
+  fd.append('patient_age',   useEHR ? '' : document.getElementById('manPatAge').value);
+  fd.append('patient_gender',useEHR ? '' : document.getElementById('manPatGender').value);
+  fd.append('diagnosis',     document.getElementById('hospDiagnosis').value);
+  fd.append('procedure',     document.getElementById('hospProcedure').value);
+  fd.append('amount',        document.getElementById('hospAmount').value || '0');
+  fd.append('doc_types',     Object.keys(hospFiles).join(','));
+  fd.append('hospital_id',   session ? session.user_id : 'H4001');
+  fd.append('use_ehr',       useEHR ? 'true' : 'false');
+  for (const [t, f] of Object.entries(hospFiles)) fd.append('files', f, f.name);
+
+  try {
+    const res  = await fetch(`${API}/hospital/submit-claim`, {method:'POST', body:fd});
+    const data = await res.json();
+    if (data.success) {
+      renderHospResult(data.result, data.claim_id);
+      toast('Claim #' + data.claim_id + ' submitted!', 'ok');
+    } else {
+      toast(data.detail || 'Submission failed', 'err');
+    }
+  } catch(e) { toast('Backend unreachable. Is uvicorn running?', 'err'); }
+
+  btn.disabled = false; btn.innerHTML = '🚀 Submit Claim for AI Review';
+}
+
+function renderHospResult(r, cid) {
+  const dec  = (r.decision||'PENDING').toLowerCase();
+  const conf = parseInt(r.confidence)||0;
+  let xaiHtml = '';
+  if (r.xai && Object.keys(r.xai).length) {
+    xaiHtml = `<div class="xai-panel">
+      <h4>🧠 XAI — Decision Breakdown</h4>
+      ${Object.entries(r.xai).map(([k,v])=>`
+        <div class="xai-row">
+          <span class="xk">${k.replace(/_/g,' ')}</span>
+          <span class="xv ${v===true||v==='PASS'?'pass':v===false||v==='FAIL'?'fail':'warn'}">${v===true?'✓ Pass':v===false?'✗ Fail':v}</span>
+        </div>`).join('')}
+    </div>`;
+  }
+  document.getElementById('hospResult').innerHTML = `
+    <div class="result-box ${dec}">
+      <div class="rt">${decIcon(r.decision)} ${r.decision}</div>
+      <div class="rm">Claim ID: #${cid} · Confidence: ${r.confidence}</div>
+      <div class="cbar-bg" style="margin-bottom:.7rem"><div class="cbar" style="width:${conf}%"></div></div>
+      <div class="rr">${r.reason}</div>
+      ${xaiHtml}
+    </div>`;
+}
+
+// ── Insurer ───────────────────────────────────────────────────
+let allInsClaims = [];
+
+function insTab(tab) {
+  document.getElementById('insClaimsTab').classList.toggle('hidden', tab!=='claims');
+  document.getElementById('insPoliciesTab').classList.toggle('hidden', tab!=='policies');
+  document.getElementById('insTab1').classList.toggle('btn-active', tab==='claims');
+  document.getElementById('insTab2').classList.toggle('btn-active', tab==='policies');
+  if (tab === 'policies') insLoadPolicies();
+}
+
+async function insLoadClaims() {
+  document.getElementById('insLoading').classList.remove('hidden');
+  document.getElementById('insTblWrap').classList.add('hidden');
+  document.getElementById('insEmpty').classList.add('hidden');
+  try {
+    const [cr, sr] = await Promise.all([
+      fetch(`${API}/insurer/claims`), fetch(`${API}/insurer/stats`)
+    ]);
+    const cd = await cr.json(), sd = await sr.json();
+    allInsClaims = cd.claims || [];
+    document.getElementById('iTotal').textContent    = sd.total    ?? 0;
+    document.getElementById('iApproved').textContent = sd.approved ?? 0;
+    document.getElementById('iRejected').textContent = sd.rejected ?? 0;
+    document.getElementById('iReview').textContent   = sd.review   ?? 0;
+    insRenderTable(allInsClaims);
+  } catch(e) {
+    document.getElementById('insLoading').innerHTML = '<div style="color:var(--red-500)">⚠️ Backend not reachable.</div>';
+  }
+}
+
+function insFilterClaims() {
+  const f = document.getElementById('insFilter').value;
+  insRenderTable(f ? allInsClaims.filter(c=>c.decision===f) : allInsClaims);
+}
+
+function insRenderTable(claims) {
+  document.getElementById('insLoading').classList.add('hidden');
+  if (!claims.length) {
+    document.getElementById('insEmpty').classList.remove('hidden');
+    document.getElementById('insTblWrap').classList.add('hidden');
+    return;
+  }
+  document.getElementById('insTblWrap').classList.remove('hidden');
+  document.getElementById('insEmpty').classList.add('hidden');
+  document.getElementById('insTbody').innerHTML = claims.map(c => {
+    const conf = parseInt(c.confidence)||0;
+    return `<tr>
+      <td class="td-mono">#${c.id}</td>
+      <td class="td-mono">${c.patient_id}</td>
+      <td style="font-weight:600">${c.patient_name||'—'}</td>
+      <td>${(c.diagnosis||'—').slice(0,28)}</td>
+      <td>${(c.procedure||'—').slice(0,22)}</td>
+      <td>
+        <span class="badge b-${(c.decision||'pending').toLowerCase()}">${decIcon(c.decision)} ${c.decision}</span>
+        ${c.reviewer_action?'<span class="badge b-blue" style="margin-left:.2rem;font-size:.62rem">MANUAL</span>':''}
+      </td>
+      <td>
+        <div style="min-width:70px">
+          <div style="font-size:.76rem;font-weight:700;margin-bottom:.2rem">${c.confidence}</div>
+          <div class="cbar-bg"><div class="cbar" style="width:${conf}%"></div></div>
+        </div>
+      </td>
+      <td class="text-muted" style="font-size:.74rem">${formatDate(c.created_at)}</td>
+      <td>
+        <div style="display:flex;gap:.3rem">
+          <button class="btn btn-success btn-sm" onclick="insReview(${c.id},'APPROVE')">✓</button>
+          <button class="btn btn-danger btn-sm"  onclick="insReview(${c.id},'REJECT')">✗</button>
+          <button class="btn btn-outline btn-sm" onclick="insShowDetail(${c.id})">👁</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+async function insReview(id, action) {
+  const note = action==='REJECT' ? (prompt('Rejection note (optional):') || '') : '';
+  try {
+    const res  = await fetch(`${API}/insurer/review/${id}`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({action, note})
+    });
+    const data = await res.json();
+    if (data.success) { toast(`Claim #${id} ${action}D ✓`, 'ok'); insLoadClaims(); }
+  } catch(e) { toast('Action failed', 'err'); }
+}
+
+function insShowDetail(id) {
+  const c = allInsClaims.find(x=>x.id===id);
+  if (!c) return;
+  const conf = parseInt(c.confidence)||0;
+  let xaiHtml = '';
+  if (c.xai && Object.keys(c.xai).length) {
+    xaiHtml = `<div class="xai-panel" style="margin-top:1rem">
+      <h4>🧠 XAI Explanation</h4>
+      ${Object.entries(c.xai).map(([k,v])=>`
+        <div class="xai-row">
+          <span class="xk">${k.replace(/_/g,' ')}</span>
+          <span class="xv ${v===true||v==='PASS'?'pass':v===false||v==='FAIL'?'fail':'warn'}">${v===true?'✓ Pass':v===false?'✗ Fail':v}</span>
+        </div>`).join('')}
+    </div>`;
+  }
+  document.getElementById('claimModalContent').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.3rem;margin-bottom:1rem">
+      ${[['Claim ID','#'+c.id],['Patient ID',c.patient_id],['Patient',c.patient_name||'—'],
+         ['Diagnosis',c.diagnosis||'—'],['Procedure',c.procedure||'—'],
+         ['Amount',c.amount?'$'+c.amount:'—'],['Documents',c.documents||'—'],['Submitted',formatDate(c.created_at)]
+        ].map(([k,v])=>`<div><div class="ehr-k">${k}</div><div style="font-weight:600;font-size:.87rem">${v}</div></div>`).join('')}
+    </div>
+    <div style="margin-bottom:.85rem">
+      <span class="badge b-${(c.decision||'pending').toLowerCase()}" style="font-size:.76rem">
+        ${decIcon(c.decision)} ${c.decision} — ${c.confidence}
+      </span>
+    </div>
+    <div class="cbar-bg" style="margin-bottom:.85rem"><div class="cbar" style="width:${conf}%"></div></div>
+    <div style="background:var(--gray-50);border-radius:var(--r-sm);padding:.9rem;font-size:.83rem;line-height:1.7">
+      ${c.reason||'No reason.'}
+    </div>
+    ${xaiHtml}
+    <div style="display:flex;gap:.7rem;margin-top:1.2rem">
+      <button class="btn btn-success" style="flex:1" onclick="insReview(${c.id},'APPROVE');closeModal('claimModal')">✓ Approve</button>
+      <button class="btn btn-danger"  style="flex:1" onclick="insReview(${c.id},'REJECT');closeModal('claimModal')">✗ Reject</button>
+    </div>`;
+  openModal('claimModal');
+}
+
+async function insLoadPolicies() {
+  try {
+    const insId = session ? session.user_id : '';
+    const url = `${API}/policy/list${insId?'?insurance_id='+insId:''}`;
+    const res  = await fetch(url);
+    const data = await res.json();
+    const el   = document.getElementById('polList');
+    if (!data.policies || !data.policies.length) {
+      el.innerHTML = '<div class="text-muted text-sm">No policies yet. Create one →</div>';
+      return;
+    }
+    el.innerHTML = data.policies.map(p => `
+      <div style="border:1px solid var(--gray-200);border-radius:var(--r-md);padding:1rem;margin-bottom:.75rem">
+        <div class="flex-between" style="margin-bottom:.4rem">
+          <div style="font-weight:700;font-size:.9rem">${p.policy_name}</div>
+          <button class="btn btn-danger btn-sm" onclick="deletePolicy(${p.id})">Delete</button>
+        </div>
+        <div class="text-muted text-sm">By ${p.insurance_id} · Max: ${p.max_amount?'$'+p.max_amount:'Unlimited'}</div>
+        <div style="font-size:.78rem;margin-top:.5rem">
+          <span style="color:var(--green-700);font-weight:600">✓ Covers:</span> ${p.covered_procedures}<br>
+          ${p.excluded_procedures?`<span style="color:var(--red-700);font-weight:600">✗ Excludes:</span> ${p.excluded_procedures}<br>`:''}
+          <span style="color:var(--blue-700);font-weight:600">📄 Required:</span> ${p.required_documents}
+        </div>
+      </div>`).join('');
+  } catch(e) { document.getElementById('polList').innerHTML = '<div class="text-muted text-sm">Could not load policies.</div>'; }
+}
+
+async function createPolicy() {
+  const name = document.getElementById('polName').value.trim();
+  const insId = document.getElementById('polInsId').value.trim() || (session ? session.user_id : '');
+  const covered  = document.getElementById('polCovered').value.trim();
+  const excluded = document.getElementById('polExcluded').value.trim();
+  const docs     = document.getElementById('polDocs').value.trim();
+  const amount   = parseFloat(document.getElementById('polAmount').value) || 0;
+  if (!name || !insId || !covered || !docs) { toast('Fill required fields', 'err'); return; }
+  try {
+    const res  = await fetch(`${API}/policy/create`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({policy_name:name, insurance_id:insId, covered_procedures:covered,
+                            excluded_procedures:excluded, required_documents:docs, max_amount:amount})
+    });
+    const data = await res.json();
+    if (data.success) {
+      toast('Policy created ✓', 'ok');
+      ['polName','polInsId','polCovered','polExcluded','polDocs','polAmount'].forEach(id => document.getElementById(id).value='');
+      insLoadPolicies();
+    } else { toast('Failed to create policy', 'err'); }
+  } catch(e) { toast('Backend unreachable', 'err'); }
+}
+
+async function deletePolicy(id) {
+  if (!confirm('Delete this policy?')) return;
+  try {
+    await fetch(`${API}/policy/${id}`, {method:'DELETE'});
+    toast('Policy deleted', 'ok'); insLoadPolicies();
+  } catch(e) { toast('Failed to delete', 'err'); }
+}
+
+// ── Chatbot ───────────────────────────────────────────────────
+function toggleChat() {
+  const box = document.getElementById('chatBox');
+  box.classList.toggle('open');
+}
+async function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const msg = inp.value.trim();
+  if (!msg) return;
+  addMsg(msg, 'user');
+  inp.value = '';
+  addMsg('…', 'bot', 'typing');
+  try {
+    const res  = await fetch(`${API}/chatbot/message`, {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({message:msg, user_id:session?.user_id||'', role:session?.role||''})
+    });
+    const data = await res.json();
+    document.querySelector('.typing')?.remove();
+    addMsg(data.reply || 'Sorry, I had trouble responding.', 'bot');
+  } catch(e) {
+    document.querySelector('.typing')?.remove();
+    addMsg('Backend not reachable. Make sure uvicorn is running.', 'bot');
+  }
+}
+function addMsg(text, who, cls='') {
+  const el = document.createElement('div');
+  el.className = `msg ${who}${cls?' '+cls:''}`;
+  el.textContent = text;
+  const msgs = document.getElementById('chatMsgs');
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+// ── Modal helpers ─────────────────────────────────────────────
+function openModal(id)  { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if(e.target===o) o.classList.remove('open'); });
+});
+
+// ── Shared helpers ────────────────────────────────────────────
+function decIcon(d) {
+  return {APPROVED:'✅',REJECTED:'❌',REVIEW:'🔍',PENDING:'⏳'}[d]||'';
+}
+function formatDate(iso) {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+}
+function toast(msg, type='inf', dur=3200) {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => { el.style.opacity='0'; el.style.transition='opacity .3s'; setTimeout(()=>el.remove(),300); }, dur);
+}
+</script>
+</body>
+</html>
